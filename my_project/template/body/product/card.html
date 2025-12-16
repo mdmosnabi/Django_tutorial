@@ -1,0 +1,28 @@
+<article id="product_card_home" class="group rounded-2xl border overflow-hidden hover:shadow-lg transition">
+    <a href="/product_detail/{{ product.id }}/" class="relative">
+        <img src="{{ product.products.first.img.url }}" alt="Smartphone"
+            class="h-40 md:h-44 w-full object-cover">
+        <span class="absolute top-2 left-2 px-2 py-0.5 text-xs rounded-full bg-emerald-600 text-white">{{ product.extra }}</span>
+        {% if product.total_stock > 0 %}
+        <span class="absolute top-2 right-2 px-2 py-0.5 text-xs rounded-full bg-emerald-500 text-white">In-stock</span>
+        {% else %}
+        <span class="absolute top-2 right-2 px-2 py-0.5 text-xs rounded-full bg-red-500 text-white">out-of-stock</span>
+        {% endif %}
+
+    </a>
+    <div class="p-3 md:p-4 space-y-2">
+        <a href="/product_detail/{{ product.id }}/" class="font-semibold line-clamp-1 text-black">car
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-bold text-black">Tk:{{ product.price }}</span>
+                <span class="text-sm text-green-500 font-semibold">sold. {{ product.total_sold }}</span>
+            </div>
+            <div class="flex items-center gap-1 text-amber-500" aria-label="Rated 5.0 out of 5">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                <span class="ml-1 text-xs text-slate-500">{{ product.avg_retting }}</span>
+            </div>
+        </a>
+        <button onclick="AddToCart({{ product.id }}, this)"
+            class="w-full py-2 rounded-xl bg-indigo-600 text-white font-medium group-hover:bg-indigo-700">Add
+            to Cart</button>
+    </div>
+</article>

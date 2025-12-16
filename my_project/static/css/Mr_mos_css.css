@@ -1,0 +1,281 @@
+/* ===========================
+   Mr_mos_popup.css
+   =========================== */
+
+/* Base popup container */
+.mr-mos-popup {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 50%;
+    min-height: 50%;
+    max-height: 90%;
+    max-width: 90%;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    background: #fff;
+    font-family: sans-serif;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+@media(max-width:1300px) {
+
+    .mr-mos-popup {
+        min-width: 60%;
+    }
+}
+@media(max-width:1000px) {
+
+    .mr-mos-popup {
+        min-width: 70%;
+    }
+}
+
+@media(max-width:700px) {
+
+    .mr-mos-popup {
+        min-width: 90%;
+    }
+}
+@media(max-width:500px) {
+
+    .mr-mos-popup {
+        min-width: 100%;
+    }
+}
+
+/* Visible state */
+.mr-mos-popup.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Popup header types */
+.mr-mos-popup.success {
+    border-left: 6px solid #2ecc71;
+}
+
+.mr-mos-popup.error {
+    border-left: 6px solid #e74c3c;
+}
+
+.mr-mos-popup.warning {
+    border-left: 6px solid #f39c12;
+}
+
+.mr-mos-popup.info {
+    border-left: 6px solid #3498db;
+}
+
+.mr-mos-popup h3 {
+    margin: 0 0 10px;
+    font-size: 35px;
+}
+
+.mr-mos-popup p {
+    font-size: 16px;
+    margin: 0 0 20px;
+}
+
+/* Button container */
+.mr-mos-popup .buttons {
+    display: flex;
+    gap: 30px;
+    justify-content: flex-end;
+}
+
+.mr-mos-popup .buttons button {
+    padding: 8px 16px;
+    font-size: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s ease;
+}
+
+.mr-mos-popup .buttons button:hover {
+    filter: brightness(0.9);
+}
+
+/* Default button styles */
+.mr-mos-popup .buttons .ok {
+    background: #3498db;
+    color: #fff;
+}
+
+.mr-mos-popup .buttons .cancel {
+    background: #e0e0e0;
+}
+
+/* ===========================
+   Animation Classes
+   =========================== */
+
+/* Fade-in */
+/* 1️⃣ Fade-in (already exists) */
+.fade-in {
+    animation: fadeIn 0.4s ease forwards;
+}
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* 2️⃣ Slide-up (already exists) */
+.slide-up {
+    animation: slideUp 0.4s ease forwards;
+}
+@keyframes slideUp {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 20%);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* 3️⃣ Zoom-in (already exists) */
+.zoom-in {
+    animation: zoomIn 0.4s ease forwards;
+}
+@keyframes zoomIn {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* 4️⃣ Slide-left */
+.slide-left {
+    animation: slideLeft 0.4s ease forwards;
+}
+@keyframes slideLeft {
+    0% {
+        opacity: 0;
+        transform: translate(-70%, -50%);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* 5️⃣ Slide-right */
+.slide-right {
+    animation: slideRight 0.4s ease forwards;
+}
+@keyframes slideRight {
+    0% {
+        opacity: 0;
+        transform: translate(-30%, -50%);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* 6️⃣ Bounce at center */
+.bounce-center {
+    animation: bounceCenter 0.6s ease forwards;
+}
+@keyframes bounceCenter {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* 7️⃣ Slide-top */
+.slide-top {
+    animation: slideTop 0.4s ease forwards;
+}
+@keyframes slideTop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -70%);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* 8️⃣ Scale 0 → 100% */
+.scale-up {
+    animation: scaleUp 0.4s ease forwards;
+}
+@keyframes scaleUp {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* 9️⃣ Slide-bottom with intermediate 50% */
+.slide-bottom {
+    animation: slideBottom 0.5s ease forwards;
+}
+@keyframes slideBottom {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 50%);
+    }
+    50% {
+        opacity: 0.5;
+        transform: translate(-50%, -25%);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* 🔟 Rotate-in */
+.rotate-in {
+    animation: rotateIn 0.5s ease forwards;
+}
+@keyframes rotateIn {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(-90deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+}

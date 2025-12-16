@@ -1,0 +1,221 @@
+{% extends 'master.html' %}
+{% block title %}
+<title>This is Profile Page</title>
+{% endblock %}
+
+{% block content %}
+<main>
+
+
+    <main class="p-6 max-w-7xl mx-auto">
+        <!-- Product Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+            <!-- Image Gallery -->
+            <div class="w-full">
+                <!-- Main Image -->
+                <div class="w-full relative mb-4">
+                    <img id="mainImage" src="{{ product.products.first.img.url }}" alt="car"
+                        class="w-full h-auto rounded-lg shadow-lg object-cover">
+                    <p
+                        class="absolute top-1 right-1 p-2 bg-green-500 rounded-full space-y-2 text-black font-bold md:text-xl">
+
+                        {{ product.extra }}
+
+                    </p>
+                </div>
+
+                <!-- Thumbnails Row -->
+                <div class="flex gap-3 justify-center border border-spacing-1 border-black rounded-md">
+
+                    {% for item in product.products.all %}
+                    <img src="{{ item.img.url }}" alt="Thumb 1"
+                        class="w-24 h-16 object-cover p-2 cursor-pointer border-r-2 border-l-2 m-2 border-spacing-1 border-green-300 rounded-md hover:border-red-500 hover:shadow-md transition"
+                        onclick="updateMainImage(this)">
+                    {% endfor %}
+
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div>
+                <!-- Product Name -->
+                <h1 class="text-2xl lg:text-3xl font-bold mb-4">
+                    {{ product.title }}
+                </h1>
+
+                <!-- Rating -->
+                <div class="flex items-center space-x-2 mb-4">
+
+                    <span>⭐</span>
+
+                    <span>⭐</span>
+
+                    <span>⭐</span>
+
+                    <span>⭐</span>
+
+                    <span>⭐</span>
+
+                    <span class="text-gray-900 text-sm">({{ product.avg_retting }}/5)</span>
+                </div>
+
+                <!-- Features -->
+                <ul class="list-disc ml-6 space-y-2">
+
+
+                    <li>Color black</li>
+
+                    <li>Size: medium</li>
+
+
+                </ul>
+
+                <!-- Price -->
+                <div class="mb-6">
+                    <span class="text-2xl font-bold text-red-600">Tk:{{ product.price }}</span>
+                    <span class="line-through text-gray-500 ml-3">Tk:{{ product.price|add:10 }}</span>
+                </div>
+
+
+
+                <!-- Buttons -->
+                <div class="flex gap-4 mb-8">
+                    <button onclick="AddToCart(1, this)" aria-label="Buy Now"
+                        class="bg-red-600 text-white px-6 py-3 rounded-md shadow hover:scale-105 active:scale-95 transition">
+                        Add to Cart
+                    </button>
+                    <button aria-label="Add to Cart"
+                        class="border border-red-600 text-red-600 px-6 py-3 rounded-md shadow hover:bg-red-50 hover:scale-105 active:scale-95 transition">
+                        Make Favorite
+                    </button>
+                </div>
+
+                <!-- Extra Details -->
+                <div class="text-sm text-gray-600 space-y-1">
+                    <p><span class="font-semibold">Category:</span>{{ product.product_category.name }}</p>
+                    <p><span class="font-semibold">Tags:</span> Apple, apple, food, fresh food</p>
+                    <p class="text-green-600"><span class="font-semibold text-black">Availability:</span>
+
+                        {{ product.total_stock }} in Stock
+
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Section -->
+        <div class="mt-12">
+            <div class="border-b flex space-x-8">
+                <button onclick="switchTab('description')"
+                    class="tab-btn py-2 px-4 border-b-2 border-red-600 text-red-600 font-semibold">
+                    Description
+                </button>
+                <button onclick="switchTab('specification')" class="tab-btn py-2 px-4 text-gray-600 hover:text-red-600">
+                    Specification
+                </button>
+                <button onclick="switchTab('reviews')" class="tab-btn py-2 px-4 text-gray-600 hover:text-red-600">
+                    Reviews
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="tabContent" class="p-6 text-gray-700">
+
+                <!-- Description -->
+                <div id="descriptionTab">
+                    <p></p>
+                    <p>{{ product.description }}</p>
+                    <p></p>
+                </div>
+
+                <!-- Specification -->
+                <div id="specificationTab" class="hidden">
+                    <ul class="list-disc ml-6 space-y-2">
+
+
+                        {{ product.specification }}
+
+
+                    </ul>
+                </div>
+
+                <!-- Reviews -->
+                <div id="reviewsTab" class="hidden">
+
+                    <p>No reviews yet.</p>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+
+    <script>
+        // Switch main image on thumbnail click
+        function updateMainImage(el) {
+            document.getElementById('mainImage').src = el.src;
+        }
+
+        // Quantity
+        function updateQty(delta) {
+            let qtyInput = document.getElementById('qtyInput');
+            let value = parseInt(qtyInput.value) + delta;
+            if (value < 1) value = 1;
+            qtyInput.value = value;
+        }
+
+        // Tabs
+        function switchTab(tab) {
+            const description = document.getElementById('descriptionTab');
+            const specification = document.getElementById('specificationTab');
+            const reviews = document.getElementById('reviewsTab');
+
+            // Hide all
+            description.classList.add('hidden');
+            specification.classList.add('hidden');
+            reviews.classList.add('hidden');
+
+            // Show selected
+            if (tab === 'description') description.classList.remove('hidden');
+            if (tab === 'specification') specification.classList.remove('hidden');
+            if (tab === 'reviews') reviews.classList.remove('hidden');
+
+            // Active tab button styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-b-2', 'border-red-600', 'text-red-600', 'font-semibold');
+                btn.classList.add('text-gray-600');
+            });
+            event.target.classList.add('border-b-2', 'border-red-600', 'text-red-600', 'font-semibold');
+        }
+
+
+        // add to cart
+        function AddToCart(id, e) {
+            e.disabled = true
+            e.textContent = 'Check Cart'
+            e.classList.add('bg-blue-500')
+
+            let data = []
+            if (localStorage.getItem('shopping_data')) {
+                data = JSON.parse(localStorage.getItem('shopping_data'))
+            }
+
+            if (!data.includes(id)) {
+                data.push(id)
+            }
+
+            localStorage.setItem('shopping_data', JSON.stringify(data))
+
+            document.getElementById('shopping_count').textContent = data.length
+            document.getElementById('dataField-shopping').value = JSON.stringify(data)
+
+        }
+
+    </script>
+
+
+
+</main>
+{% endblock %}

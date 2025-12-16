@@ -1,0 +1,69 @@
+step 1:
+    Log in to CPanel and open Setup Python App.
+    then create an applications 
+
+    Select Python Version : leatest
+
+    Application Root is the directory where you will place the code files of your Django project. Make sure that it is a different folder than your domain root.
+
+    Application URL is the domain or subdomain where your app will run
+    In the Application Startup File, type passenger_wsgi.py
+    In the Application Entry Point, type application
+
+step 2 :
+    Open MySQL Databases in Cpanel
+    Create a new Database and note the database name. We will need it later.
+    Create a new MySQL user and note the username and password. We will need it later.
+    Add the new user to the new Database
+    Grant all the permissions to the user and select Make Changes
+
+step 3 :
+    Open the File Manager and go to the Application root you specified in the step 1
+
+    Zip your project. Upload it to this folder and extract the zip file. Your project files should be in the same folder as the passenger_wsgi.py file. Make sure that manage.py and passenger_wsgi.py are in the same folder.
+
+step 4 :
+    Edit the passenger_wsgi.py file.
+    delete everything inside file 
+    then paste it : from base.wsgi import application
+
+step 5 :
+    Now edit your settings.py
+    ALLOWED_HOSTS = ['your.domain.link']
+
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'banglab3_example',
+        'USER': 'banglab3_example',
+        'PASSWORD': 'example12#',
+        'HOST': 'localhost',
+        'PORT': '3306',
+    }
+
+    STATIC_URL = '/static/'
+    STATIC_ROOT = '/home/username/domainroot/static'
+
+step 6 :
+    Now edit the __init__.py file
+
+    import pymysql
+    pymysql.install_as_MySQLdb()
+
+step 7:
+    Open the Terminal in your CPanel
+    Copy the command to enter the virtual environment from your python app
+    Run the copied command in the terminal and press enter to enter the virtual environment,
+    install Django libarey + your all dependeance
+    cmd:
+    pip install django
+    pip install pymysql
+
+    python manage.py makemigrations
+    python manage.py migrate
+    python manage.py collectstatic
+    python manage.py createsuperuser
+
+    Your Django app is deployed successfully. Open the url of your app to see if it is working fine. If you see the phusion passenger error page, you can find the error in the stderr.log file for debugging.
+
+=============================== restart your app ========================================
+https://pythonfusion.com/deploy-django-on-shared-hosting/

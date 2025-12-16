@@ -1,0 +1,56 @@
+{% load static %}
+<section aria-label="Featured" class="border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="relative overflow-hidden rounded-2xl shadow ring-1 ring-slate-200">
+            <div id="carouselTrack" class="whitespace-nowrap transition-transform duration-500"
+                style="transform: translateX(-100%);">
+
+                <!-- Slide 1 -->
+                {% for product in products %}
+                <div class="inline-block align-top w-full">
+                    <div class="grid md:grid-cols-2">
+                        <a href="/product_detail/{{ product.id }}/">
+                            <img src="{{ product.products.first.img.url }}" alt="Smartphone banner"
+                                class="h-64 md:h-80 w-full object-cover">
+                        </a>
+
+                        <div class="p-6 md:p-10 flex flex-col justify-center gap-3">
+                            <p class="text-sm uppercase tracking-wide text-indigo-700 font-semibold">Hot Deals
+                            </p>
+                            <h2 class="text-2xl md:text-3xl font-extrabold leading-tight">{{ product.title }}</h2>
+                            <p class="text-slate-600">{{ product.description }}</p>
+                            <div>
+                                <a href="/product_detail/{{ product.id }}/"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium hover:bg-indigo-700">Shop
+                                    Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                
+
+
+
+            </div>
+
+
+            <!-- Carousel controls -->
+            <button id="prevSlide" aria-label="Previous"
+                class="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/80 shadow hover:bg-white">◀</button>
+            <button id="nextSlide" aria-label="Next"
+                class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/80 shadow hover:bg-white">▶</button>
+            <div class="absolute bottom-3 inset-x-0 flex justify-center gap-2">
+
+
+                <span class="dot h-2 w-2 rounded-full bg-white/60"></span>
+
+                <span class="dot h-2 w-2 rounded-full bg-white"></span>
+
+
+            </div>
+        </div>
+    </div>
+</section>
+<script src="{% static 'js/script.js' %}"></script>

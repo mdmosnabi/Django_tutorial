@@ -1,0 +1,19 @@
+<section class="lg:col-span-9">
+    <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">Featured Products</h2>
+    </div>
+
+    <!-- Product grid -->
+
+    <div id="home_product_container" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+        {% if products|length > 0 %}
+            {% for product in products %}
+                {% include './card.html' %}
+                {% endfor %}
+        {% else %}
+            <h1>Product not here</h1>
+        {% endif %}
+        
+    </div>
+
+</section>

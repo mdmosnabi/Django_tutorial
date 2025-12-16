@@ -1,0 +1,172 @@
+{% extends 'master.html' %}
+
+{% block title %}
+<title> This is Shop page</title>
+{% endblock %}
+
+{% block content %}
+<main>
+
+    <div class="flex flex-col items-center space-y-6">
+
+        {% if orders|length > 0 %}
+        {% for order in orders %}
+        <div class="border rounded-lg shadow hover:shadow-lg overflow-hidden transition w-full md:w-3/4 lg:w-1/2">
+            <div class="flex flex-col md:flex-row  ">
+
+                <!-- Left side: image -->
+                <div class="w-full md:w-1/3 bg-gray-100 flex items-center justify-center p-4">
+                    <img src="/static/icon/bag.png" alt="Product Image"
+                        class="w-[250px] md:w-full h-auto object-cover rounded">
+                </div>
+
+                <!-- Right side: content -->
+                <div class="w-full md:w-2/3 p-4 flex flex-col justify-between">
+                    <div class="space-y-2">
+                        <p><strong>Order ID:</strong> {{ order.id }} </p>
+                        <p><strong>Total Price:</strong> {{ order.total_price }} Tk.</p>
+                        <p><strong>Order Date:</strong> {{ order.date }} </p>
+                        <p><strong>Type:</strong>
+
+                            <span> Phycial</span>
+
+                        </p>
+                        <p><strong>Status:</strong>
+
+                            Add payment &amp; address
+
+                        </p>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="mt-4 flex flex-wrap gap-2">
+
+
+                        <button onclick="deletePro({{ order.id }})"
+                            class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition">Delete</button>
+                        <script>
+                            function deletePro(id) {
+                                try {
+                                    const popasdasd = new Mr_mos_popup();
+                                    popasdasd.show({
+                                        title: "Are you sure for delete ?",
+                                        message: " It's just for comfirmations",
+                                        type: "success",
+                                        animation: "slide-up",
+                                        buttons: [
+                                            { text: "Close", class: "cancel", onClick: () => console.log("okkkk") },
+                                            {
+                                                text: "Yes", class: "ok", onClick: () => {
+                                                    window.location.href = `/order_delete/${id}/`
+                                                }
+                                            },
+                                        ]
+                                    });
+                                } catch (error) {
+                                    console.log(error);
+
+                                    window.location.href = `/order_delete/${id}/`
+                                }
+                            }
+                        </script>
+                        <a href="/" class="px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600 transition">Shop
+                            More</a>
+                        <a href="/address/{{ order.id }}/"
+                            class="px-3 pulse-scale py-1 bg-yellow-500 text-black rounded hover:bg-yellow-600 transition">Pay
+                            Now</a>
+
+                        <button id="view_details_btn" onclick="productlist( {{ order.id }} ,this )"
+                            class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition">Close
+                            Details</button>
+                    </div>
+                </div>
+
+            </div>
+            <!--  detail view sections -->
+            <section class="" id="{{ order.id }}" data-loaded="true">
+                <div class="bg-gray-100 text-gray-800">
+                    <div class="max-w-6xl mx-auto p-4">
+
+                        <!-- Page Header -->
+                        <h1 class="text-3xl font-bold mb-6 text-center">My Product</h1>
+
+                        <div id="shopping_product_container">
+
+                            {% for item in order.product_list.all %}
+
+                            <div
+                                class="bg-white shadow relative rounded-lg p-4 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+
+                                <!-- Left Section: Product Info -->
+                                <div class="flex items-start gap-4">
+                                    <!-- Product Image -->
+                                    <img src="{{ item.image }}" alt="Product Image"
+                                        class="w-24 h-24 rounded-lg object-cover">
+
+                                    <div>
+                                        <!-- Product Name -->
+                                        <h2 class="text-lg font-semibold">{{ item.product_list_item.title }} - $100.00</h2>
+                                        <p class="text-sm font-bold text-green-600">price :{{ item.price }}</p>
+                                
+                                        <!-- Quantity -->
+                                        <p> Quantity : {{ item.quantity }} </p>
+                                    </div>
+                                </div>
+
+                                <!-- Right Section: Pricing -->
+                                <div class="flex flex-col items-end gap-2">
+                                    <div class="flex md:flex-col justify-between gap-3">
+                                        <!-- Real Price -->
+                                        <p class="text-gray-600 text-xl font-bold">
+
+                                            <span class="text-green-500">{{ item.message | default_if_none:'No problem have' }}</span>
+
+                                        </p>
+                                        <p class="text-xl font-bold text-green-600"></p>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- Order Summary -->
+
+                        <p>No payment information available yet.</p>
+
+
+                    </div>
+
+                </div>
+                <div class="bg-white shadow rounded-lg p-4">
+                    <h2 class="text-xl font-semibold mb-4">Order Summary</h2>
+                    <hr class="my-2">
+                    <div class="flex justify-between text-lg font-bold mb-4">
+                        <span>Total Cost</span>
+                        <span id="Total_price">{{ order.total_price }}</span>
+                    </div>
+                    <button onclick="hide({{ order.id }})"
+                        class="w-full flex justify-center items-center bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">
+                        Hide
+                    </button>
+                </div>
+            </section>
+
+        </div>
+        {% endfor %}
+        {% else %}
+        <h1>No order you make</h1>
+        {% endif %}
+
+
+    </div>
+
+
+
+    <script src="/static/js/productlist_view.js"></script>
+
+</main>
+{% endblock %}

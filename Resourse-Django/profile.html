@@ -1,0 +1,780 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content=" Bangla Bazars login page ">
+    <meta name="keywords" content="ecommerce, shop, buy, online">
+    <meta name="author" content="Your Brand Name">
+    <meta name="csrf_token" content="96oJocvDkdM1s5FbeKooF3FdHxoALHdojNf7cxsCk31JV1kCqGm1q2ajQuBfg92X">
+
+    <title>Bangla Bazer || login </title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/static/images/favicon.ico" type="image/x-icon">
+
+    <!-- CSS -->
+    <link href="/static/css/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/owncss.css">
+    <style>
+        /* Hide scrollbar in horizontally scrollable category row */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+
+    <!-- Pop message -->
+    <link rel="stylesheet" href="/static/css/Mr_mos_css.css">
+    <script src="/static/js/Mr_mos_popup.js"></script>
+
+</head>
+
+<body class="bg-white text-slate-800">
+    <!-- 
+    multiple popup , in animations make a css class each animations class for each animation so that in future i can add other class as my wish . button can be one or multipole depend my cal the function . and the event type and callback function i will give  -->
+    <!-- Navigation Bar -->
+
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur shadow-sm">
+
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Left: Logo & Mobile menu button -->
+                <div class="flex items-center gap-2">
+                    <button id="btnMobileMenu"
+                        class="md:hidden p-2 rounded-lg hover:bg-slate-100 focus:outline-none focus:ring"
+                        aria-label="Open menu" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.7">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+                        </svg>
+                    </button>
+                    <a href="/" class="flex items-center gap-2">
+                        <img src="/static/logo/bangla-bazer-white.png" alt="Bangla Bazar logo" width="170px"
+                            class="w-[170px] rounded-xl">
+                    </a>
+                </div>
+
+                <!-- Center: Search -->
+                <div class="hidden md:flex flex-1 max-w-2xl mx-2">
+                    <label for="search" class="sr-only">Search products</label>
+                    <div class="relative flex-1">
+                        <input id="search_query_pc" name="query" type="search"
+                            placeholder="Search for products, brands and more" autocomplete="off"
+                            class="w-full rounded-xl border border-slate-300 pl-10 pr-12 py-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                        <span class="absolute inset-y-0 left-3 flex items-center text-slate-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.7">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"></path>
+                            </svg>
+                        </span>
+                        <button id="search_btn_id" type="text"
+                            class="absolute inset-y-0 right-2 my-1 px-3 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">Search</button>
+                    </div>
+                </div>
+
+                <!-- Right: Login/Cart -->
+                <div class="flex items-center gap-2 md:gap-3">
+
+                    <a href="/shop" class="relative p-2 rounded-xl hover:bg-slate-100" aria-label="View cart">
+
+
+                        <button type="submit">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.7">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.25 3h1.386a1.5 1.5 0 0 1 1.463 1.178l.614 3.07m0 0L7.5 15.75h9.75m-10.537-8.5h12.4a1 1 0 0 1 .981 1.196l-1.2 6A1.5 1.5 0 0 1 17 15.75H7.5m0 0a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Zm10.5 0a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z">
+                                </path>
+                            </svg>
+                            <span id="shopping_count"
+                                class="absolute -top-1 -right-1 text-xs bg-indigo-600 text-white rounded-full px-1.5 py-0.5">3</span>
+                        </button>
+                    </a>
+
+
+                    <a href="/profile">
+                        <div class="flex gap-2">
+                            <img class=" w-[50px] h-[50px] object-cover rounded-full" src="/static/icon/anomonus.png"
+                                alt=" profile">
+                            <div>
+                                <h1 class=" text-black font-bold">Account</h1>
+                                <p>xxxdata</p>
+                            </div>
+                        </div>
+
+                    </a>
+
+
+
+
+                </div>
+            </div>
+
+            <!-- Categories row for pc -->
+            <nav id="nav_category_pc" class="hidden md:flex items-center gap-2 py-2 overflow-x-auto no-scrollbar"
+                aria-label="Product categories">
+                <a class="px-3 py-1.5 rounded-full border text-sm hover:bg-slate-50" href="/">All</a>
+                <button onclick="show_sub_box(1)"
+                    class="px-3 py-1.5 rounded-full border text-sm hover:bg-gray-300 hover:scale-105 hover:text-green-500">Uncategorized</button><button
+                    onclick="show_sub_box(2)"
+                    class="px-3 py-1.5 rounded-full border text-sm hover:bg-gray-300 hover:scale-105 hover:text-green-500">Food</button><button
+                    onclick="show_sub_box(3)"
+                    class="px-3 py-1.5 rounded-full border text-sm hover:bg-gray-300 hover:scale-105 hover:text-green-500">Kids</button><button
+                    onclick="show_sub_box(4)"
+                    class="px-3 py-1.5 rounded-full border text-sm hover:bg-gray-300 hover:scale-105 hover:text-green-500">Cloths</button>
+            </nav>
+        </div>
+
+        <!-- Mobile collapsible search -->
+
+        <form action="/search_page/" id="mobileSearch" class="md:hidden border-t">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div>
+                    <label for="search-m" class="sr-only">Search products</label>
+                    <input id="search_query_phon" name="query" type="search" placeholder="Search products"
+                        autocomplete="off"
+                        class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+
+            </div>
+        </form>
+
+        <!-- Mobile drawer menu (categoriesr) -->
+
+
+        <!-- category for mobile nav -->
+        <div id="mobileMenu" class="md:hidden transition-transform duration-300 border-t "
+            style="transform: translateY(0px); pointer-events: auto; opacity: 1; height: auto;">
+            <div id="nav_category_bar" class="px-4 py-3 flex gap-2 overflow-x-auto no-scrollbar">
+                <button id="btnOpenFilters"
+                    class="px-3 py-2 bg-yellow-500 rounded-xl bg border font-medium">Filters</button>
+                <a class="px-3 py-1.5 rounded-full border text-sm hover:bg-gray-300 hover:scale-105 hover:text-green-500"
+                    href="/">All</a>
+
+                <!-- print all filter  -->
+                <a href="/category_view/1/"
+                    class="px-3 py-1.5 rounded-full border text-sm hover:bg-gray-300 hover:scale-105 hover:text-green-500">Uncategorized</a><a
+                    href="/category_view/2/"
+                    class="px-3 py-1.5 rounded-full border text-sm hover:bg-gray-300 hover:scale-105 hover:text-green-500">Food</a><a
+                    href="/category_view/3/"
+                    class="px-3 py-1.5 rounded-full border text-sm hover:bg-gray-300 hover:scale-105 hover:text-green-500">Kids</a><a
+                    href="/category_view/4/"
+                    class="px-3 py-1.5 rounded-full border text-sm hover:bg-gray-300 hover:scale-105 hover:text-green-500">Cloths</a>
+            </div>
+        </div>
+
+
+        <div id="filterDrawer" class="fixed top-20 right-0 min-h-[90vh] hidden h-1 md:hidden z-50 " role="dialog"
+            aria-modal="true" aria-labelledby="filterTitle">
+            <div class="ml-auto w-80 max-w-full bg-white shadow-xl p-5 overflow-y-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 id="filterTitle" class="text-lg font-semibold">Filters</h3>
+                    <button id="btnCloseFilters" class="p-2 rounded-xl hover:bg-slate-100"
+                        aria-label="Close filters">✕</button>
+                </div>
+                <!-- Same filter groups as desktop -->
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="font-medium mb-2">Category</h4>
+                        <ul id="pc_category_filter" class="space-y-2 text-sm">
+
+                        </ul>
+                        <button id="category-btn-apply"
+                            class="mt-3 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-sm">Apply</button>
+                    </div>
+                    <div>
+                        <h4 class="font-medium mb-2">Price</h4>
+                        <div class="flex items-center gap-2">
+                            <input id="min_price_value" type="number" placeholder="Min" min="0"
+                                class="w-24 rounded-lg border px-2 py-1">
+                            <span class="text-slate-400">—</span>
+                            <input id="max_price_value" type="number" placeholder="Max" min="5" max="99999999"
+                                class="w-24 rounded-lg border px-2 py-1">
+                        </div>
+                        <button id="price-btn-apply"
+                            class="mt-3 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-sm">Apply</button>
+                    </div>
+                    <div>
+                        <h4 class="font-medium mb-2">Rating</h4>
+                        <ul id="rating-filter" class="space-y-2 text-sm">
+                            <li><label class="flex items-center gap-2"><input name="r" value="4" type="radio"> 4★ &amp;
+                                    up</label></li>
+                            <li><label class="flex items-center gap-2"><input name="r" value="3" type="radio"> 3★ &amp;
+                                    up</label></li>
+                            <li><label class="flex items-center gap-2"><input name="r" value="2" type="radio"> 2★ &amp;
+                                    up</label></li>
+                        </ul>
+                    </div>
+
+                    <select id="sort-select" class="rounded-xl border text-sm">
+                        <option>Sort: Popular</option>
+                        <option value="low-to-high">Price: Low to High</option>
+                        <option value="high-to-low">Price: High to Low</option>
+                        <option value="newest">Newest</option>
+                        <option value="popular">By Ratting</option>
+                    </select>
+
+
+                    <div id="btnCloseFilters2" class="w-full h-[40vh]"></div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- sub category mobile drawer -->
+
+
+        <div id="categoryDrawer"
+            class="fixed top-20 left-0 w-3/4 bg-white shadow-lg transform -translate-x-full transition-transform duration-300 ease-in-out z-50">
+            <!-- Drawer Header -->
+            <div class="flex justify-between items-center p-6 border-b">
+                <a href="/">
+                    <h2 class="text-lg font-bold">Home</h2>
+                </a>
+                <button id="closeDrawerBtn" class="text-2xl font-bold">
+                    <img src="/static/icon/close.svg" alt="" srcset="">
+                </button>
+            </div>
+
+            <!-- Drawer Content -->
+            <ul id="phon-drawer-cate" class="space-y-2">
+                <li>
+                    <button
+                        class="w-full flex justify-between items-center px-3 py-2 text-left font-medium text-gray-700 hover:bg-gray-200 rounded toggle-btn">
+                        Uncategorized
+                        <span class="transition-transform duration-300">▾</span>
+                    </button>
+                    <ul
+                        class="pl-6 mt-2 space-y-1 max-h-0 overflow-hidden transition-all duration-500 ease-in-out child-menu">
+
+                        <li>
+                            <a href="/category_sub_view/2/" class="block text-gray-600 hover:text-blue-600">ntg</a>
+                        </li>
+
+                    </ul>
+                </li>
+
+                <li>
+                    <button
+                        class="w-full flex justify-between items-center px-3 py-2 text-left font-medium text-gray-700 hover:bg-gray-200 rounded toggle-btn">
+                        Food
+                        <span class="transition-transform duration-300">▾</span>
+                    </button>
+                    <ul
+                        class="pl-6 mt-2 space-y-1 max-h-0 overflow-hidden transition-all duration-500 ease-in-out child-menu">
+
+                        <li>
+                            <a href="/category_sub_view/1/" class="block text-gray-600 hover:text-blue-600">Fruit</a>
+                        </li>
+
+                        <li>
+                            <a href="/category_sub_view/4/" class="block text-gray-600 hover:text-blue-600">Fast
+                                food</a>
+                        </li>
+
+                    </ul>
+                </li>
+
+                <li>
+                    <button
+                        class="w-full flex justify-between items-center px-3 py-2 text-left font-medium text-gray-700 hover:bg-gray-200 rounded toggle-btn">
+                        Kids
+                        <span class="transition-transform duration-300">▾</span>
+                    </button>
+                    <ul
+                        class="pl-6 mt-2 space-y-1 max-h-0 overflow-hidden transition-all duration-500 ease-in-out child-menu">
+
+                        <li>
+                            <a href="/category_sub_view/3/" class="block text-gray-600 hover:text-blue-600">Toy</a>
+                        </li>
+
+                    </ul>
+                </li>
+
+                <li>
+                    <button
+                        class="w-full flex justify-between items-center px-3 py-2 text-left font-medium text-gray-700 hover:bg-gray-200 rounded toggle-btn">
+                        Cloths
+                        <span class="transition-transform duration-300">▾</span>
+                    </button>
+                    <ul
+                        class="pl-6 mt-2 space-y-1 max-h-0 overflow-hidden transition-all duration-500 ease-in-out child-menu">
+
+                        <li>
+                            <a href="/category_sub_view/5/" class="block text-gray-600 hover:text-blue-600">Mans</a>
+                        </li>
+
+                        <li>
+                            <a href="/category_sub_view/6/" class="block text-gray-600 hover:text-blue-600">Woman</a>
+                        </li>
+
+                    </ul>
+                </li>
+            </ul>
+
+            <script>
+
+                async function fetchData(path) {
+                    try {
+                        // Ensure domain doesn’t end with "/" and path starts with "/"
+                        const url = `${window.location.origin}/${path}`;
+
+                        const response = await fetch(url, {
+                            method: "GET",
+                            headers: {
+                                "Content-Type": "application/json"
+                            }
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+
+                        const data = await response.json();
+                        return data;
+
+                    } catch (error) {
+                        console.error("Error fetching data:", error);
+                        return null;
+                    }
+                }
+
+                async function getCategory() {
+
+                    let data = null
+                    if (!localStorage.getItem('categories')) {
+                        data = await fetchData('json/category')
+                        localStorage.setItem('categories', JSON.stringify(data))
+                    }
+                    else if (localStorage.getItem('categories')) {
+                        data = JSON.parse(localStorage.getItem('categories'))
+                    }
+
+                    if (data != null) {
+                        const menuContainer = document.getElementById('phon-drawer-cate');
+
+                        menuContainer.innerHTML = data.categories
+                            .map(category => `
+                        <li>
+                            <button class="w-full flex justify-between items-center px-3 py-2 text-left font-medium text-gray-700 hover:bg-gray-200 rounded toggle-btn">
+                                ${category.name}
+                                <span class="transition-transform duration-300">&#9662;</span>
+                            </button>
+                            <ul class="pl-6 mt-2 space-y-1 max-h-0 overflow-hidden transition-all duration-500 ease-in-out child-menu">
+                                ${category.subcategories.map(sub => `
+                                <li>
+                                    <a href="/category_sub_view/${sub.id}/" class="block text-gray-600 hover:text-blue-600">${sub.name}</a>
+                                </li>
+                                `).join('')}
+                            </ul>
+                        </li>
+                    `).join('');
+                        document.querySelectorAll(".toggle-btn").forEach(btn => {
+
+                            btn.addEventListener("click", () => {
+                                const childMenu = btn.nextElementSibling;
+                                const arrow = btn.querySelector("span");
+
+                                if (childMenu.style.maxHeight && childMenu.style.maxHeight !== "0px") {
+                                    // Collapse
+                                    childMenu.style.maxHeight = "0px";
+                                    arrow.style.transform = "rotate(0deg)";
+                                } else {
+                                    // Expand
+                                    childMenu.style.maxHeight = childMenu.scrollHeight + "px";
+                                    arrow.style.transform = "rotate(180deg)";
+                                }
+                            });
+                        });
+                    }
+
+                }
+
+                getCategory()
+            </script>
+
+        </div>
+        <!-- pc Sub category list -->
+        <div class=" w-full relative flex justify-center items-center">
+
+
+            <div id="sub_cate_box"
+                class=" hidden fixed top-28 p-7 rounded-md mx-auto bg-white text-black overflow-auto w-[60vw] border border-black no-scrollbar"
+                style="height:50vh;">
+                <main class=" mx-auto">
+                    <img id="sub_cate_close" width="100px" class=" p-6 rounded-full absolute -top-4 -right-4 z-40"
+                        src="/static/icon/close.svg" alt="" srcset="">
+
+                    <h1 id="Father_catagory"
+                        class=" text-center text-3xl font-bold text-black my-5 hover:cursor-pointer hover:scale-110 hover:text-green-700 transition-all">
+                        <span> Food</span>
+                    </h1>
+                    <!-- Grid layout: responsive columns -->
+                    <div id="Category-continer-sub" class="flex justify-center items-center gap-4">
+
+                        <!-- Button variant 1: primary gradient -->
+                        <button aria-label="Primary Gradient Button"
+                            class="ripple bg-gradient-to-r from-purple-500 to-indigo-500 text-white rounded-lg shadow-lg py-3 px-4 transform transition-all duration-300 hover:scale-105 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                            Primary
+                        </button>
+
+
+
+                    </div>
+
+                </main>
+            </div>
+
+            <script>
+                function show_sub_box(id) {
+                    if (localStorage.getItem('categories')) {
+                        const data = JSON.parse(localStorage.getItem('categories'))
+                        const obj = data.categories.filter(item => item.id == id)[0] || null
+                        if (obj == null) return
+
+                        document.getElementById('sub_cate_box').classList.remove('hidden')
+
+
+                        const father_cate = document.getElementById('Father_catagory')
+                        father_cate.innerHTML = `<span>${obj.name}</span>`
+                        father_cate.onload = `href='/category_view/${id}/`
+
+                        const Category_continer_sub = document.getElementById('Category-continer-sub')
+
+                        Category_continer_sub.innerHTML = ''
+
+                        obj.subcategories.forEach(element => {
+                            Category_continer_sub.innerHTML += `
+                <a href='/category_sub_view/${element.id}/' aria-label="Primary Gradient Button"
+                class="ripple bg-gradient-to-r from-purple-500 to-indigo-500 text-white rounded-lg shadow-lg py-3 px-4 transform transition-all duration-300 hover:scale-105 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                ${element.name}
+            </a>
+                `
+                        });
+
+                    }
+                }
+
+                document.getElementById('sub_cate_close').addEventListener('click', () => {
+                    document.getElementById('sub_cate_box').classList.add('hidden')
+                })
+
+            </script>
+
+        </div>
+
+
+        <script>
+            let lastScrollTop = 0;
+            const element = document.getElementById("mobileMenu");
+            const delta = 100; // minimum scroll amount to trigger
+            let ticking = false;
+
+            window.addEventListener("scroll", () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+                        // only trigger if scroll is more than delta
+                        if (Math.abs(scrollTop - lastScrollTop) > delta) {
+                            if (scrollTop > lastScrollTop) {
+                                // Scrolling down
+                                element.style.transform = "translateY(-100%)";
+                                element.style.pointerEvents = "none";
+                                element.style.opacity = 0;
+                                element.style.height = "0px";
+                            } else {
+                                // Scrolling up
+                                element.style.transform = "translateY(0)";
+                                element.style.pointerEvents = "auto";
+                                element.style.opacity = 1;
+                                element.style.height = "auto";
+                            }
+                            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+                        }
+
+                        ticking = false;
+                    });
+
+                    ticking = true;
+                }
+            });
+
+            async function fetchData(path) {
+                try {
+                    // Ensure domain doesn’t end with "/" and path starts with "/"
+                    const url = `${window.location.origin}/${path}`;
+
+                    const response = await fetch(url, {
+                        method: "GET",
+                        headers: {
+                            "Content-Type": "application/json"
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    return data;
+
+                } catch (error) {
+                    console.error("Error fetching data:", error);
+                    return null;
+                }
+            }
+
+            async function getCategory() {
+                let a = document.getElementById('nav_category_bar')
+                let b = document.getElementById('nav_category_pc')
+
+                let data = null
+                if (!localStorage.getItem('categories')) {
+                    data = await fetchData('json/category')
+                    localStorage.setItem('categories', JSON.stringify(data))
+                }
+                else if (localStorage.getItem('categories')) {
+                    data = JSON.parse(localStorage.getItem('categories'))
+                }
+
+                if (data != null) {
+                    data.categories.forEach(element => {
+                        a.innerHTML += `<a href='/category_view/${element.id}/' class="px-3 py-1.5 rounded-full border text-sm hover:bg-gray-300 hover:scale-105 hover:text-green-500"
+              >${element.name}</a>`
+                        b.innerHTML += `<button onclick="show_sub_box(${element.id})" class="px-3 py-1.5 rounded-full border text-sm hover:bg-gray-300 hover:scale-105 hover:text-green-500"
+             >${element.name}</button>`
+                    });
+                }
+
+            }
+
+            getCategory()
+
+            if (localStorage.getItem('shopping_data')) {
+                const data = JSON.parse(localStorage.getItem('shopping_data'))
+                document.getElementById('shopping_count').textContent = data.length
+            }
+
+            const filterDrawer = document.getElementById('filterDrawer')
+
+            document.getElementById('btnOpenFilters').addEventListener('click', () => {
+                filterDrawer.classList.remove('hidden')
+
+            })
+            document.getElementById('btnCloseFilters').addEventListener('click', () => {
+                filterDrawer.classList.add('hidden')
+            })
+            document.getElementById('btnCloseFilters2').addEventListener('click', () => {
+                filterDrawer.classList.add('hidden')
+            })
+
+            try {
+                document.getElementById('btnMobileMenu').addEventListener('click', () => {
+                    const categoryDrawer = document.getElementById('categoryDrawer')
+                    categoryDrawer.classList.remove('-translate-x-full')
+                })
+                document.getElementById('closeDrawerBtn').addEventListener('click', () => {
+                    const categoryDrawer = document.getElementById('categoryDrawer')
+                    categoryDrawer.classList.add('-translate-x-full')
+                })
+            } catch (error) {
+                console.error(error)
+            }
+
+
+        </script>
+
+        <!--  Script for Search suggsions  -->
+        <script src="/static/js/nav_search.js"></script>
+    </header>
+
+    <h1 id="big_title" class="text-center text-3xl font-bold"></h1>
+
+    <!-- Main Content -->
+    <main>
+
+
+
+        <!-- Cover Photo -->
+        <div class="w-full h-48 md:h-64 bg-cover bg-center"
+            style="background-image: url(/static/logo/bangla-bazer-black.png);"></div>
+
+        <!-- Profile Section -->
+        <section class="max-w-6xl mx-auto -mt-16 md:-mt-20 px-4">
+            <div class="bg-white shadow rounded-lg p-6 relative">
+                <div class="flex flex-col md:flex-row items-center md:items-start md:space-x-6">
+                    <!-- Profile Picture -->
+
+                    <img src="/static/icon/anomonus.png" alt="Profile"
+                        class="w-32 h-32 rounded-full border-4 border-white shadow-md">
+
+
+                    <!-- Profile Info -->
+                    <div class="text-center md:text-left mt-4 md:mt-0">
+                        <h2 class="text-2xl font-bold">Stranger</h2>
+                        <p class="text-gray-600">Well come to profile page.</p>
+                        <div
+                            class="flex items-center justify-center md:justify-start space-x-2 mt-2 text-gray-500 text-sm">
+
+                        </div>
+                        <p class="text-black font-bold">
+                            Order(0) spent(0.00)</p>
+                        <div class="flex space-x-2 mt-2 text-gray-500 text-sm">
+                            <a href="/profile" class="hover:underline">xxxdata</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact & Rating -->
+                <div class="flex flex-col md:flex-row justify-between items-center mt-6">
+                    <div class="text-center md:text-left">
+                        <p class="text-gray-700"><strong>Email:</strong> mrmosno456@gmail.com</p>
+
+                    </div>
+                    <div class=" gap-3 items-center mt-4 md:mt-0">
+                        <button class="bg-teal-500 text-white px-6 py-2 rounded-full hover:bg-teal-600">Saller</button>
+                        <button onclick="logouttx()"
+                            class="bg-teal-500 hover:no-underline text-white px-6 py-2 rounded-full hover:bg-teal-600">Log-out</button>
+                        <script>
+                            function logouttx() {
+                                try {
+                                    const popasdasd = new Mr_mos_popup();
+                                    popasdasd.show({
+                                        title: "Are you sure logout ?",
+                                        message: "You can stay log-in by pressing cancle.",
+                                        type: "success",
+                                        animation: "slide-up",
+                                        buttons: [
+                                            { text: "Close", class: "cancel", onClick: () => console.log("") },
+                                            {
+                                                text: "Yes", class: "ok", onClick: () => {
+                                                    window.location.href = "/logout"
+                                                }
+                                            },
+                                        ]
+                                    });
+                                } catch (error) {
+                                    console.log(error);
+
+                                    window.location.href = "/logout"
+                                }
+                            }
+                        </script>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Section -->
+        <section class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 px-4">
+            <!-- Edit Profile -->
+            <a href="/profile/up_date" class="bg-white rounded-lg shadow mt-4">
+                <h3 class="text-xl font-semibold mb-2">Edit Profile</h3>
+                <div
+                    class="w-full h-[20vh] hover:cursor-pointer bg-gray-200 flex items-center justify-center rounded-lg">
+                    <button class="bg-black text-white px-4 py-2 rounded-full">Edit</button>
+                </div>
+            </a>
+
+            <!-- Panding Order -->
+            <a href="/profile/incomplete_order/" class="bg-white rounded-lg shadow mt-4">
+                <h3 class="text-xl font-semibold mb-2">Panding Order</h3>
+                <div
+                    class="w-full h-[20vh] hover:cursor-pointer bg-gray-200 flex items-center justify-center rounded-lg">
+                    <p>My incomplete order thats are wait for complete or payment</p>
+                </div>
+            </a>
+            <!-- Complete Order -->
+            <a href="/profile/complete_order/" class="bg-white rounded-lg shadow mt-4">
+                <h3 class="text-xl font-semibold mb-2">On the way Order</h3>
+                <div
+                    class="w-full h-[20vh] hover:cursor-pointer bg-gray-200 flex items-center justify-center rounded-lg">
+                    Press to see the order thats on the way.
+                </div>
+            </a>
+
+            <!-- Order History -->
+            <a href="/profile/history_order/" class="bg-white rounded-lg shadow mt-4">
+                <h3 class="text-xl font-semibold mb-2">Order History</h3>
+                <div
+                    class="w-full h-[20vh] hover:cursor-pointer bg-gray-200 flex items-center justify-center rounded-lg">
+                    <p> See all the past order </p>
+                </div>
+            </a>
+
+
+        </section>
+
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-16 border-t">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+            <div>
+                <h4 class="font-semibold mb-3">Shop</h4>
+                <ul class="space-y-2 text-slate-600">
+                    <li><a href="#" class="hover:text-slate-900">New Arrivals</a></li>
+                    <li><a href="#" class="hover:text-slate-900">Best Sellers</a></li>
+                    <li><a href="#" class="hover:text-slate-900">Deals</a></li>
+                    <li><a href="#" class="hover:text-slate-900">Gift Cards</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-3">Support</h4>
+                <ul class="space-y-2 text-slate-600">
+                    <li><a href="#" class="hover:text-slate-900">Help Center</a></li>
+                    <li><a href="#" class="hover:text-slate-900">Order Tracking</a></li>
+                    <li><a href="#" class="hover:text-slate-900">Returns</a></li>
+                    <li><a href="#" class="hover:text-slate-900">Warranty</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-3">Company</h4>
+                <ul class="space-y-2 text-slate-600">
+                    <li><a href="#" class="hover:text-slate-900">About Us</a></li>
+                    <li><a href="#" class="hover:text-slate-900">Careers</a></li>
+                    <li><a href="#" class="hover:text-slate-900">Press</a></li>
+                    <li><a href="#" class="hover:text-slate-900">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-3">Newsletter</h4>
+                <p class="text-slate-600 mb-3">Get product updates and special offers.</p>
+                <form class="flex gap-2">
+                    <label class="sr-only" for="email-sub">Email</label>
+                    <input id="email-sub" type="email" placeholder="you@example.com"
+                        class="w-full rounded-xl border px-3 py-2">
+                    <button class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="border-t">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
+                <p>© <span id="year">2025</span> Bangla Bazar Communications &amp; Technology</p>
+                <p>Powered by Bangla Bazar Communications &amp; Technology</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- <script src="/static/js/script.js"></script> -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+
+</body>
+
+</html>
